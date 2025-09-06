@@ -1,5 +1,6 @@
 -- Q1. A SQL query to showcase INNER JOIN implementation
 
+
 -- e -> alias for the employees table
 -- o -> alias for the offices table.
 SELECT 
@@ -7,7 +8,20 @@ SELECT
     e.lastName,
     e.email,
     o.officeCode
-FROM employees e
-INNER JOIN offices o -- INNER JOIN -> ensures only employees that have a matching officeCode in the offices table are returned.
+FROM employees AS e
+INNER JOIN offices AS o -- INNER JOIN -> ensures only employees that have a matching officeCode in the offices table are returned.
 ON e.officeCode = o.officeCode;
 -- From the query above we are getting the columns firstName, lastName, email (from employees), and officeCode (from offices).
+
+
+-- Q2. A SQL query to showcase LEFT JOIN implementation
+-- p -> alias for the products table
+-- pl -> alias for the productlines table.
+SELECT 
+    p.productName,
+    p.productVendor,
+    pl.productLine
+FROM products AS p
+LEFT JOIN productlines AS pl -- Productlines is the table joined from the left
+ON p.productLine = pl.productLine;
+-- From the query above we are getting the columns productName, productVendor (from product), and joining (productslines table)from the left using productLine column.
