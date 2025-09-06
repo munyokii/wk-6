@@ -39,6 +39,6 @@ SELECT
 FROM customers AS c
 RIGHT JOIN orders AS o
 ON c.customerNumber = o.customerNumber
-ORDER BY o.orderDate ASC 
-LIMIT 10;
+ORDER BY o.orderDate ASC --Ordering the results in ascending to get only the first
+LIMIT 10; -- Getting first ten orders
 -- The query joins customer tables to orders table from the right
